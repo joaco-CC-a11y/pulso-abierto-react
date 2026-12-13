@@ -1,0 +1,373 @@
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --text: #16202a;
+  --muted: #4b5b6b;
+  --border: #cbd5e1;
+  --primary: #0f4c81;
+  --primary-hover: #0b3961;
+  --info-bg: #eef5fc;
+  --info-border: #2563eb;
+  --warn-bg: #fef9c3;
+  --warn-border: #ca8a04;
+  --err-bg: #fef2f2;
+  --err-border: #dc2626;
+  --focus-ring: #ff7a00;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root,
+.app-shell {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.app-shell {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+header,
+main,
+footer {
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+header {
+  padding-top: 2rem;
+  padding-bottom: 1rem;
+}
+
+header h1 {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  overflow-wrap: anywhere;
+}
+
+header p {
+  margin: 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-bottom: 2rem;
+}
+
+section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  form {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .acciones-form {
+    grid-column: 1 / -1;
+  }
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input[type='text'],
+select {
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  font-size: 1rem;
+  border: 1px solid var(--text);
+  border-radius: 8px;
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+input[aria-invalid='true'],
+select[aria-invalid='true'] {
+  border-color: var(--err-border);
+  border-width: 2px;
+}
+
+.mensaje-error {
+  margin: 0.25rem 0 0;
+  padding: 0.45rem 0.65rem;
+  background-color: var(--err-bg);
+  border-left: 4px solid var(--err-border);
+  border-radius: 6px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+button {
+  min-height: 44px;
+  padding: 0.65rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+button:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secundario {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--text);
+  min-height: 38px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.btn-secundario:hover:not(:disabled) {
+  background-color: var(--bg);
+}
+
+#btn-reintentar {
+  margin-top: 0.75rem;
+  background-color: var(--text);
+  color: #ffffff;
+}
+
+.estado-box {
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  border-left: 5px solid var(--border);
+  background-color: var(--bg);
+}
+
+.estado-box p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.estado-inicial {
+  background-color: var(--bg);
+  border-left-color: var(--muted);
+}
+
+.estado-carga {
+  background-color: var(--info-bg);
+  border-left-color: var(--info-border);
+}
+
+.estado-resultado {
+  background-color: var(--info-bg);
+  border-left-color: var(--primary);
+}
+
+.estado-vacio {
+  background-color: var(--warn-bg);
+  border-left-color: var(--warn-border);
+}
+
+.estado-error {
+  background-color: var(--err-bg);
+  border-left-color: var(--err-border);
+}
+
+.resultados-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.resultados-cabecera h2,
+.conteo-resultados {
+  margin: 0;
+}
+
+.tarjetas-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .tarjetas-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.tarjeta-cripto {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tarjeta-destacada {
+  background-color: var(--info-bg);
+  border-color: var(--info-border);
+}
+
+.tarjeta-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.tarjeta-cripto h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.insignia-destacada {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background-color: var(--primary);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.precio-usd {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.tarjeta-acciones {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.enlace-detalle,
+.enlace-volver {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.enlace-detalle:hover,
+.enlace-volver:hover {
+  color: var(--primary-hover);
+}
+
+.detalle-navegacion {
+  margin-bottom: 1rem;
+}
+
+.detalle-datos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+}
+
+@media (min-width: 640px) {
+  .detalle-datos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.detalle-datos dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.detalle-datos dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+}
+
+footer {
+  padding-block: 1.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+footer p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
