@@ -23,10 +23,13 @@ Aplicación web desarrollada con React, TypeScript y Vite para consultar cotizac
 
 
 ## Mejora de mantenibilidad y configuración
-- Se corrigió la duplicación del badge `"Favorita"` en `src/components/TarjetaCripto.tsx` para evitar repeticiones visuales y de lógica.
-- Se separó la configuración de pruebas en `vitest.config.ts` respecto de `vite.config.ts` para evitar conflictos de tipado y compilación.
-- Se agregó `vercel.json` con regla de `rewrites` hacia `/index.html` para que las rutas de la SPA (como `/criptomonedas/bitcoin`) funcionen al recargar en producción.
+- **Problema identificado:** duplicación visual y lógica del badge `"Favorita"` en `src/components/TarjetaCripto.tsx` y conflicto de configuración entre Vite y Vitest.
+- **Cambio realizado:** se eliminó la duplicación en `TarjetaCripto.tsx`, se separó `vitest.config.ts` de `vite.config.ts` y se añadió `vercel.json` con `rewrites` hacia `/index.html` para el enrutamiento SPA en producción.
+- **Comprobación sin regresiones:** se volvieron a ejecutar `npm test`, `npm run lint`, `npm run build`, `npm run preview` y las pruebas manuales de favoritos, navegación y recarga de rutas.
 
 ## Verificación final
-- Se validó el proyecto en local con `npm test`, `npm run lint` y `npm run build` sin errores bloqueantes.
-- Se verificó el funcionamiento en producción en `https://pulso-abierto-react-gamma.vercel.app`: consulta de cotizaciones, filtros y búsqueda, gestión de favoritos, vista de detalle y recarga directa sobre `/criptomonedas/bitcoin` sin error 404.
+- **Pruebas ejecutadas:** `npm test` y `npm run lint` completados sin errores bloqueantes.
+- **Build generado correctamente:** `npm run build` ejecutado con éxito.
+- **Preview comprobado:** `npm run preview` verificado comprobando carga, consultas, navegación, favoritos y sin errores bloqueantes en consola.
+- **Despliegue realizado:** publicado en Vercel en `https://pulso-abierto-react-gamma.vercel.app` (verificada consulta, favoritos, formulario, diseño responsivo y recarga directa en `/criptomonedas/bitcoin`).
+- **Fecha de verificación:** 13/12/2026.
